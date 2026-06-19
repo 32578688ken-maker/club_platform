@@ -1,0 +1,1805 @@
+/* ============================================================
+   社團資訊整合平台 — 全站樣式
+   ============================================================ */
+
+/* --- CSS 變數 --- */
+:root {
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-light: #dbeafe;
+    --color-success: #16a34a;
+    --color-success-light: #dcfce7;
+    --color-danger: #dc2626;
+    --color-danger-light: #fee2e2;
+    --color-warning: #d97706;
+    --color-warning-light: #fef3c7;
+
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-secondary: #64748b;
+    --color-text-hint: #94a3b8;
+    --color-border: #e2e8f0;
+    --color-border-hover: #cbd5e1;
+
+    --font-sans: 'Noto Sans TC', -apple-system, 'Segoe UI', sans-serif;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    --transition: 150ms ease;
+    --max-width: 1280px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+a:hover { color: var(--color-primary-hover); }
+
+img { max-width: 100%; display: block; }
+
+/* --- 導覽列 --- */
+.navbar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+}
+.navbar-brand:hover { color: var(--color-primary); }
+
+.navbar-links {
+    display: flex;
+    gap: 1.25rem;
+    flex: 1;
+}
+.navbar-links a {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+}
+.navbar-links a:hover { color: var(--color-text); }
+
+.navbar-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.navbar-user {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 麵包屑 --- */
+.breadcrumb-bar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumb-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.breadcrumb-inner a { color: var(--color-text-secondary); }
+.breadcrumb-inner a:hover { color: var(--color-primary); }
+.breadcrumb-sep { color: var(--color-text-hint); }
+.breadcrumb-current { color: var(--color-text); font-weight: 500; }
+
+/* --- 主內容 --- */
+.main-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    width: 100%;
+    flex: 1;
+}
+
+/* --- 按鈕 --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: inherit;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.btn-sm { padding: 0.35rem 0.85rem; font-size: 0.8rem; }
+
+.btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: #fff;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+}
+.btn-outline:hover {
+    background: var(--color-bg);
+    border-color: var(--color-border-hover);
+    color: var(--color-text);
+}
+
+.btn-block { width: 100%; }
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- 表單 --- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+}
+.form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+.form-input::placeholder { color: var(--color-text-hint); }
+
+.form-hint {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+    margin-top: 0.3rem;
+}
+
+/* --- 卡片 --- */
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-compact { padding: 1.25rem; }
+
+/* --- 訊息提示 --- */
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: var(--color-success-light);
+    color: var(--color-success);
+    border-color: #bbf7d0;
+}
+
+.alert-danger {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+    border-color: #fecaca;
+}
+
+.alert-warning {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+    border-color: #fde68a;
+}
+
+/* --- 登入頁面專用 --- */
+.auth-container {
+    max-width: 420px;
+    margin: 2rem auto;
+}
+
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 頁尾 --- */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--color-text-hint);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+
+/* --- 響應式 --- */
+/* --- 首頁佈局 --- */
+.home-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* --- 社團分類圖示 --- */
+.cat-section {
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+    overflow: visible;
+}
+
+.cat-section-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+.cat-icons {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.cat-icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    transition: all var(--transition);
+}
+.cat-icon-item:hover {
+    color: var(--color-text);
+    transform: translateY(-2px);
+}
+
+.cat-icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f5e9 50%, #fff8e1 100%);
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all var(--transition);
+}
+.cat-icon-item:hover .cat-icon-circle {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.cat-icon-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* --- 分類區頂部排列 --- */
+.cat-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.cat-header-row .cat-section-title { margin-bottom: 0; }
+
+/* --- 搜尋框 --- */
+.club-search-box {
+    position: relative;
+    width: 280px;
+}
+
+.club-search-box .form-input {
+    padding-right: 1rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    background: var(--color-surface);
+}
+
+.search-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 200;
+    margin-top: 4px;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    transition: background var(--transition);
+    border-bottom: 1px solid var(--color-border);
+}
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: var(--color-primary-light); }
+
+.search-item-name { font-weight: 500; }
+
+.search-item-cat {
+    font-size: 0.75rem;
+    color: var(--color-text-hint);
+}
+
+.search-empty {
+    color: var(--color-text-hint);
+    text-align: center;
+    cursor: default;
+}
+.search-empty:hover { background: none; }
+
+/* --- 校方公告醒目區 --- */
+.official-section {
+    margin-bottom: 1.5rem;
+}
+
+.official-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+}
+
+.official-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.official-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+}
+
+.official-card {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fde68a;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition);
+}
+.official-card:hover {
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
+    transform: translateY(-1px);
+}
+
+.official-card-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.official-card-body { flex: 1; min-width: 0; }
+
+.official-card-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 0.2rem;
+    line-height: 1.4;
+}
+
+.official-card-text {
+    font-size: 0.78rem;
+    color: #a16207;
+    line-height: 1.5;
+}
+
+/* --- 已追蹤社團橫列 --- */
+.followed-bar {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.followed-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+.followed-list {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.followed-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    transition: all var(--transition);
+}
+.followed-item:hover {
+    color: var(--color-text);
+    transform: translateY(-2px);
+}
+
+.followed-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-light), #c7d2fe);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.followed-name {
+    max-width: 64px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- 動態牆 --- */
+.feed-section { max-width: 100%; }
+
+.feed-tabs-bar {
+    display: flex;
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: 1.25rem;
+}
+
+.feed-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.85rem 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-hint);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all var(--transition);
+    cursor: pointer;
+}
+.feed-tab:hover { color: var(--color-text-secondary); background: var(--color-bg); }
+.feed-tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    font-weight: 600;
+}
+
+.feed-list {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.feed-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.feed-empty-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.feed { min-width: 0; }
+
+.feed-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* --- 首頁不再使用側邊欄佈局 --- */
+.home-layout {
+    display: block;
+}
+
+/* --- 側邊欄（保留給其他頁面使用）--- */
+.sidebar {
+    position: sticky;
+    top: 72px;
+}
+
+.sidebar-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    transition: all var(--transition);
+}
+.sidebar-link:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.sidebar-link-all { font-weight: 500; }
+
+.sidebar-count {
+    font-size: 0.75rem;
+    background: var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 0.1rem 0.45rem;
+    border-radius: 10px;
+}
+
+/* --- 貼文卡片 --- */
+.post-card { margin-bottom: 0.75rem; }
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.post-club-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.post-meta { flex: 1; min-width: 0; }
+
+.post-club-name {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--color-text);
+    display: block;
+}
+
+.post-author {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--color-text);
+}
+
+.post-time {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.post-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+}
+
+.post-badge-event {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.post-badge-pin {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.post-co-hosts {
+    font-size: 0.82rem;
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--color-primary-light);
+    border-radius: var(--radius);
+    display: inline-block;
+}
+
+.post-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    line-height: 1.4;
+}
+
+.post-excerpt, .post-content {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.post-event-info {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 頁面標題 --- */
+.page-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+}
+
+/* --- 分類卡片 --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    text-align: center;
+    transition: all var(--transition);
+    color: var(--color-text);
+}
+.category-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    color: var(--color-text);
+}
+
+.category-card-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.category-card-count {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 社團卡片（列表）--- */
+.club-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.club-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: all var(--transition);
+    color: var(--color-text);
+}
+.club-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    color: var(--color-text);
+}
+
+.club-card-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.club-card-info { flex: 1; min-width: 0; }
+
+.club-card-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.club-card-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.club-card-stats {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+}
+
+.club-card-rating-count { opacity: 0.7; }
+
+/* --- 社團頁面標頭 --- */
+.club-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.club-header-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.club-header-info { flex: 1; min-width: 200px; }
+
+.club-header-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.club-header-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    flex-wrap: wrap;
+}
+
+.club-header-category {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.club-header-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* --- 社團頁面段落 --- */
+.club-section { margin-bottom: 2rem; }
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.section-header .section-title { margin-bottom: 0; }
+
+/* --- 幹部列表 --- */
+.officer-list {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.officer-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.officer-position {
+    font-size: 0.75rem;
+    color: var(--color-text-hint);
+    font-weight: 500;
+}
+
+.officer-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- 評分星星 --- */
+.rating-form { text-align: center; }
+
+.rating-stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.15rem;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 1.8rem;
+    color: var(--color-border);
+    cursor: pointer;
+    transition: color var(--transition);
+    line-height: 1;
+}
+
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #f59e0b;
+}
+
+/* --- 留言 --- */
+.comment-item { margin-bottom: 0.5rem; }
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+}
+
+.comment-author {
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.comment-time {
+    font-size: 0.75rem;
+    color: var(--color-text-hint);
+}
+
+.comment-content {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+/* --- 評論列表 --- */
+.review-item { margin-bottom: 0.5rem; }
+
+.review-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.review-item-stars {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.review-item-text {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin-top: 0.25rem;
+}
+
+/* --- 貼文按讚/留言按鈕 --- */
+.post-actions {
+    display: flex;
+    gap: 0.25rem;
+    padding-top: 0.6rem;
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.post-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border: none;
+    background: none;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all var(--transition);
+    font-family: inherit;
+}
+.post-action-btn:hover { background: var(--color-bg); }
+.post-action-btn.liked { color: var(--color-danger); }
+.post-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- 貼文留言區 --- */
+.post-comments-section {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.post-comments-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 0.5rem;
+}
+
+.post-comment-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.85rem;
+}
+.post-comment-item:last-child { border-bottom: none; }
+.post-comment-item strong { font-size: 0.82rem; }
+.post-comment-item p { color: var(--color-text-secondary); margin-top: 0.15rem; }
+
+.post-comment-time {
+    font-size: 0.72rem;
+    color: var(--color-text-hint);
+    margin-left: 0.5rem;
+}
+
+.post-comment-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* --- 統計卡片 --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.stat-card-num {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.2;
+}
+
+.stat-card-label {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+    margin-top: 0.25rem;
+}
+
+/* --- 熱門排名 --- */
+.hot-rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.hot-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+/* --- 首頁熱門社團 --- */
+.hot-section { margin-bottom: 1.5rem; }
+
+.hot-clubs-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+}
+
+.hot-club-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+    min-width: 200px;
+    transition: all var(--transition);
+    color: var(--color-text);
+}
+.hot-club-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    color: var(--color-text);
+}
+
+.hot-club-rank {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-warning);
+    flex-shrink: 0;
+}
+
+.hot-club-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-light), #c7d2fe);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.hot-club-info { min-width: 0; }
+.hot-club-name { font-weight: 600; font-size: 0.88rem; display: block; }
+.hot-club-views { font-size: 0.75rem; color: var(--color-text-hint); }
+
+/* --- 長條圖 --- */
+.chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 180px;
+    padding: 0.5rem;
+}
+
+.chart-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 48px;
+    background: linear-gradient(180deg, var(--color-primary) 0%, #60a5fa 100%);
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: height 0.3s ease;
+}
+
+.chart-bar-val {
+    font-size: 0.72rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.chart-bar-label {
+    font-size: 0.72rem;
+    color: var(--color-text-hint);
+    margin-top: 0.35rem;
+}
+
+/* --- 表單下載專區 --- */
+.dl-category {
+    margin-bottom: 1.25rem;
+}
+
+.dl-category-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    padding: 0.6rem 1rem;
+    background: var(--color-primary-light);
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 1px solid #bfdbfe;
+    border-bottom: none;
+}
+
+.dl-list {
+    border: 1px solid var(--color-border);
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+}
+
+.dl-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    color: var(--color-text);
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: all var(--transition);
+}
+.dl-item:last-child { border-bottom: none; }
+.dl-item:hover {
+    background: var(--color-bg);
+    color: var(--color-primary);
+}
+
+.dl-item-icon {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.dl-item-name { flex: 1; }
+
+.dl-item-ext {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+    flex-shrink: 0;
+}
+
+/* --- 附件顯示 --- */
+.attachments-box {
+    margin: 0.75rem 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.attachments-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    padding: 0.5rem 0.75rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    margin: 0;
+}
+
+.attachment-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    transition: background var(--transition);
+}
+.attachment-item:last-child { border-bottom: none; }
+.attachment-item:hover { background: var(--color-primary-light); color: var(--color-primary); }
+
+.attachment-icon { font-size: 0.9rem; flex-shrink: 0; }
+.attachment-name { flex: 1; font-weight: 500; }
+.attachment-size { font-size: 0.72rem; color: var(--color-text-hint); flex-shrink: 0; }
+
+/* --- 響應式 --- */
+@media (max-width: 768px) {
+    .home-layout {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        position: static;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .sidebar-link {
+        padding: 0.35rem 0.65rem;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+    }
+    .club-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar-inner { padding: 0 1rem; }
+    .main-content { padding: 1.25rem 1rem; }
+    .card { padding: 1.25rem; }
+    .auth-container { margin: 1rem auto; }
+    .club-grid { grid-template-columns: 1fr; }
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- 表單容器 --- */
+.form-container {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.form-fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-legend {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    padding: 0 0.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.required {
+    color: var(--color-danger);
+}
+
+/* --- 勾選網格 --- */
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.4rem;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    line-height: 1.4;
+}
+.check-item:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+.check-item input[type="checkbox"] {
+    margin: 2px 0 0 0;
+    flex-shrink: 0;
+}
+
+/* --- 聯合主辦選單 --- */
+.co-host-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+}
+
+.co-host-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+.co-host-item:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+.co-host-item input[type="checkbox"] { margin: 0; }
+
+.badge-dept {
+    font-size: 0.7rem;
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+/* --- 篩選標籤 --- */
+.filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    transition: all var(--transition);
+}
+.filter-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.filter-tab.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.filter-count {
+    background: rgba(255,255,255,0.3);
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* --- 審核卡片 --- */
+.review-card { margin-bottom: 1rem; }
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.review-date {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+}
+
+.review-type {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    margin-left: 0.5rem;
+}
+
+.status-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+}
+.status-primary { background: var(--color-primary-light); color: var(--color-primary); }
+.status-success { background: var(--color-success-light); color: var(--color-success); }
+.status-danger  { background: var(--color-danger-light); color: var(--color-danger); }
+.status-warning { background: var(--color-warning-light); color: var(--color-warning); }
+
+.review-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.review-meta {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.review-co-hosts {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.co-host-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.3rem;
+}
+.co-host-badge.confirmed {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+.co-host-badge.pending {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.review-details {
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 0.75rem;
+}
+
+.review-detail-row {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    flex-wrap: wrap;
+}
+.review-detail-row + .review-detail-row { margin-top: 0.3rem; }
+
+.review-content {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+.review-content strong {
+    color: var(--color-text);
+    font-size: 0.82rem;
+}
+
+.review-result {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+}
+.review-result-approved {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+.review-result-rejected {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.review-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+/* --- 按鈕追加 --- */
+.btn-success {
+    background: var(--color-success);
+    color: #fff;
+    border-color: var(--color-success);
+}
+.btn-success:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #fff;
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: #fff;
+    border-color: var(--color-danger);
+}
+.btn-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #fff;
+}
+
+@media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .review-actions { flex-direction: column; }
+    .reject-form { width: 100%; }
+}
+
+/* --- 個人頁面 --- */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.profile-info { flex: 1; min-width: 200px; }
+
+.profile-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+.profile-meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.profile-badge-officer {
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: var(--color-success-light);
+    color: var(--color-success);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* --- 統計概覽 --- */
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.profile-stat {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+}
+
+.profile-stat-num {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.profile-stat-label {
+    font-size: 0.78rem;
+    color: var(--color-text-hint);
+}
+
+/* --- 時間軸 --- */
+.profile-section { margin-bottom: 2rem; }
+
+.timeline { position: relative; padding-left: 24px; }
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--color-border);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 0.75rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-border);
+    border: 2px solid var(--color-bg);
+    z-index: 1;
+}
+
+.timeline-dot-active {
+    background: var(--color-success);
+}
+
+.timeline-content { margin-left: 8px; }
+
+.timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.2rem;
+}
+
+.timeline-club {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+}
+
+.timeline-position {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    background: var(--color-bg);
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+}
+
+.timeline-period {
+    font-size: 0.8rem;
+    color: var(--color-text-hint);
+    display: flex;
+    align-items: center;
+}
+
+/* --- 社團網格 --- */
+.profile-club-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.profile-club-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text);
+    transition: all var(--transition);
+}
+.profile-club-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+    color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+    .profile-header { flex-direction: column; text-align: center; }
+    .profile-meta { justify-content: center; }
+    .profile-stats { grid-template-columns: repeat(2, 1fr); }
+    .profile-club-grid { grid-template-columns: 1fr; }
+}
